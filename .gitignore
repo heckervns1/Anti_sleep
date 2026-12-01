@@ -1,0 +1,6 @@
+node_modules/
+dist/
+native/anti-sleep-helper
+native/*.node
+.DS_Store
+smoke-test.png

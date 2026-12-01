@@ -1,0 +1,59 @@
+{
+  "name": "anti-sleep",
+  "version": "0.1.1",
+  "description": "Giữ máy hoạt động và gửi tín hiệu nền có chọn lọc",
+  "main": "src/main.js",
+  "author": "Anti Sleep",
+  "license": "MIT",
+  "scripts": {
+    "build:native": "node scripts/build-native.js",
+    "start": "npm run build:native && electron .",
+    "test": "node --test",
+    "pack": "npm run build:native && electron-builder --dir",
+    "dist:mac": "npm run build:native && electron-builder --mac dmg",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "local.antisleep.desktop",
+    "productName": "Anti Sleep",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "native",
+        "to": "native",
+        "filter": [
+          "anti-sleep-native.node",
+          "windows.ps1"
+        ]
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": [
+        "dmg"
+      ],
+      "extendInfo": {
+        "NSAccessibilityUsageDescription": "Gửi phím F20 tới ứng dụng bạn chọn mà không chuyển cửa sổ."
+      },
+      "icon": "assets/icon.png"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0"
+  }
+}
